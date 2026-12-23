@@ -7,7 +7,7 @@
 - **硬件与进程**：单机 4C8T / 16GB RAM（Spring Boot 应用、MySQL/Redis/RocketMQ 容器与 JMeter 5.6.3 同机部署）
 - **JVM 与容器**：JDK 17 (`-Xms1g -Xmx1g`)，Tomcat `max-threads=400`，HikariCP `maximumPoolSize=32/分片`
 - **数据层拓扑**：MySQL 5.7 + ShardingSphere-JDBC（2 库 × 16 张模板分表 / 32 张用户领券分表），Redis 7 + Redisson，RocketMQ 5.2
-- **执行规范**：全部使用 JMeter 非 GUI CLI 模式（`jmeter -n -t ... -l ... -e -o ...`），正式压测前执行 100 并发 × 10s JVM 与连接池预热；写链路将“足额库存持续写”与“5:1 抢空争用”拆分测量，避免库存耗尽后快拒拉高写吞吐口径。
+- **执行规范**：全部使用 JMeter CLI 模式（`jmeter -n -t ... -l ... -e -o ...`），正式压测前执行 100 并发 × 10s JVM 与连接池预热；写链路将“足额库存持续写”与“5:1 抢空争用”拆分测量，避免库存耗尽后快拒拉高写吞吐口径。
 
 ## 核心压测结果（200 并发）
 
