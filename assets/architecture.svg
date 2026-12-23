@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440">
+  
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="440" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+  <text x="32" y="38" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">flashgate-bench 读写高并发压测架构</text>
+  <text x="32" y="58" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="12" fill="#64748B">单机 200 并发压测链路：多级缓存防击穿/防穿透读路径 + Redis Lua 预扣与 RocketMQ 异步削峰写路径</text>
+  <line x1="32" y1="72" x2="928" y2="72" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Load Generator -->
+  <rect x="28" y="168" width="132" height="148" rx="10" fill="#1E3A5F" filter="url(#shadow)"/>
+  <text x="94" y="206" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">JMeter CLI</text>
+  <text x="94" y="228" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="11" fill="#BFDBFE">200 并发线程</text>
+  <text x="94" y="250" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#E2E8F0">15 万用户池</text>
+  <text x="94" y="270" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#E2E8F0">X-User-Id 注入</text>
+  <text x="94" y="294" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="10" fill="#93C5FD">HTML + .jtl 报告</text>
+
+  <!-- Top Track: Read Path -->
+  <rect x="200" y="94" width="732" height="130" rx="10" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.2"/>
+  <text x="218" y="118" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F766E">读链路：热点营销权益查询（3116 QPS · P99 99ms）</text>
+
+  <rect x="218" y="134" width="130" height="70" rx="7" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="283" y="162" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">布隆过滤器</text>
+  <text x="283" y="182" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="10" fill="#64748B">5000 无效 ID</text>
+  <text x="283" y="196" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="10" fill="#0F766E">DB 穿透 = 0</text>
+
+  <rect x="378" y="134" width="142" height="70" rx="7" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="449" y="162" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Redis Hash + 空值</text>
+  <text x="449" y="182" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="10" fill="#64748B">热模板直接命中</text>
+  <text x="449" y="196" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="10" fill="#0F766E">QPS 提升 4.9×</text>
+
+  <rect x="550" y="134" width="154" height="70" rx="7" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="627" y="162" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Redisson 双检锁</text>
+  <text x="627" y="182" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="10" fill="#64748B">200 并发冷启动</text>
+  <text x="627" y="196" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="10" fill="#0F766E">精确回源 DB = 1</text>
+
+  <rect x="734" y="134" width="178" height="70" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="823" y="162" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E3A5F">ShardingSphere MySQL</text>
+  <text x="823" y="182" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="10" fill="#64748B">2 库 × 16 模板分表</text>
+  <text x="823" y="196" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="10" fill="#64748B">直查基线 632 QPS</text>
+
+  <!-- Read Path arrows -->
+  <line x1="348" y1="169" x2="374" y2="169" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <line x1="520" y1="169" x2="546" y2="169" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <line x1="704" y1="169" x2="730" y2="169" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+
+  <!-- Bottom Track: Write Path -->
+  <rect x="200" y="246" width="732" height="162" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2"/>
+  <text x="218" y="270" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1D4ED8">写链路：高并发秒杀削峰与零超卖对账（持续写 1162 TPS · 5:1 洪峰 1808 TPS）</text>
+
+  <rect x="218" y="286" width="150" height="74" rx="7" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="293" y="310" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Redis Lua 原子脚本</text>
+  <text x="293" y="328" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="10" fill="#475569">库存预扣 + 单人限领</text>
+  <text x="293" y="344" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="10" fill="#1D4ED8">4 万溢出流量快拒</text>
+
+  <rect x="398" y="286" width="144" height="74" rx="7" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="470" y="310" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">RocketMQ 削峰</text>
+  <text x="470" y="328" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="10" fill="#475569">异步解耦同步行锁</text>
+  <text x="470" y="344" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="10" fill="#1D4ED8">P99 降至 181~290ms</text>
+
+  <rect x="572" y="286" width="146" height="74" rx="7" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="645" y="310" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">幂等消费落库</text>
+  <text x="645" y="328" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="10" fill="#475569">条件扣减 + 窄事务</text>
+  <text x="645" y="344" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="10" fill="#1D4ED8">防重幂等键兜底</text>
+
+  <rect x="748" y="286" width="164" height="74" rx="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="830" y="310" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E3A5F">32 分表 &amp; 一致性对账</text>
+  <text x="830" y="328" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="10" fill="#475569">2 库 × 32 领券分表</text>
+  <text x="830" y="344" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="10" fill="#0F766E">10,000 / 10,000 零超卖</text>
+
+  <rect x="218" y="370" width="694" height="26" rx="5" fill="#DBEAFE"/>
+  <text x="565" y="387" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E3A8A">全量一致性校验公式：初始库存 - DB 剩余库存 == 32 分表总领券行 == Redis 扣减数（同用户 200 并发重放严格 = 1）</text>
+
+  <!-- Write Path arrows -->
+  <line x1="368" y1="323" x2="394" y2="323" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+  <line x1="542" y1="323" x2="568" y2="323" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+  <line x1="718" y1="323" x2="744" y2="323" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+
+  <!-- Load Generator -> Tracks -->
+  <path d="M 160 210 L 180 210 L 180 169 L 214 169" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <path d="M 160 274 L 180 274 L 180 323 L 214 323" fill="none" stroke="#1E3A5F" stroke-width="2" marker-end="url(#arrow-navy)"/>
+</svg>

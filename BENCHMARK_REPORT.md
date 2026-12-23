@@ -1,7 +1,7 @@
 # 高并发营销权益分发系统 — 性能压测与一致性验证报告
 
 > 压测时间：2026-12-23 19:58:39  
-> 压测工具：Apache JMeter 5.6.3（非 GUI 命令行模式，含 JVM/连接池预热 + 原始 `.jtl` + 官方 HTML Dashboard）
+> 压测工具：Apache JMeter 5.6.3（CLI 命令行模式，含 JVM/连接池预热 + 原始 `.jtl` 与 HTML Dashboard）
 
 ## 1. 压测环境与配置口径
 
