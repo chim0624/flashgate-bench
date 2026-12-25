@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420">
   <rect width="960" height="420" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="32" y="36" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700" fill="#0F172A">单机 200 并发压测性能对比</text>
-  <text x="32" y="55" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#64748B">Intel i5-10200H (4C8T) / 16GB · JDK 17 (-Xms1g -Xmx1g) · ShardingSphere 2 库 32 分表 · 0.0% 错误率</text>
+  <text x="32" y="36" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700" fill="#0F172A">单节点 200 并发压测性能对比</text>
+  <text x="32" y="55" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#64748B">4 vCPU / 16GB RAM · JDK 17 (-Xms1g -Xmx1g) · MySQL 2 库 32 分表 · 0.0% 错误率</text>
   <line x1="32" y1="68" x2="928" y2="68" stroke="#E2E8F0" stroke-width="1"/>
 
   <!-- Left Panel Title -->
